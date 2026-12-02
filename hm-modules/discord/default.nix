@@ -18,7 +18,6 @@
         fakeNitro.enable = true;
         fixSpotifyEmbeds.enable = true;
         callTimer.enable = true;
-        fixYoutubeEmbeds.enable = true;
         noF1.enable = true;
         petpet.enable = true;
         spotifyCrack.enable = true;
