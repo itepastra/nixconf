@@ -24,6 +24,7 @@
     ../../modules/syncthing
     ../../modules/septabee
     ../../modules/sshfs-client
+    ../../modules/wivrn
   ];
 
   services.sharedMount = {
@@ -98,10 +99,6 @@
   };
 
   programs = {
-    alvr = {
-      enable = true;
-      openFirewall = true;
-    };
     nix-ld = {
       enable = true;
       libraries = with pkgs; [
