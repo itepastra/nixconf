@@ -15,7 +15,7 @@
       enable = true;
       settings = {
         port = 29129;
-        open_cmd = "firefox %s";
+        open_cmd = "firefox-esr %s";
       };
     };
     web-devicons.enable = true;
