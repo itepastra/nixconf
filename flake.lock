@@ -913,6 +913,7 @@
         "prettier-plugins": "prettier-plugins",
         "septabee": "septabee",
         "shuttlefish": "shuttlefish",
+        "slowtube": "slowtube",
         "stylix": "stylix",
         "systems": "systems_2",
         "tixpkgs": "tixpkgs",
@@ -969,6 +970,26 @@
       "original": {
         "type": "git",
         "url": "https://git.geenit.nl/noa/shuttlefish"
+      }
+    },
+    "slowtube": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796838131,
+        "narHash": "sha256-P356nFSeaRj+muiHYdSwVSobagiD88d/hjOnToLEgg4=",
+        "ref": "refs/heads/main",
+        "rev": "3f6e098fe3cd01b1b146a183b64ef557618e5bf4",
+        "revCount": 2,
+        "type": "git",
+        "url": "https://git.geenit.nl/noa/SlowTube"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.geenit.nl/noa/SlowTube"
       }
     },
     "stylix": {

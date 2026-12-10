@@ -1,8 +1,19 @@
-{ pkgs, ... }:
+{
+  pkgs,
+  lib,
+  inputs,
+  ...
+}:
 {
   programs.firefox = {
     enable = true;
-    package = (pkgs.firefox.override { nativeMessagingHosts = [ pkgs.passff-host ]; });
+    package = (pkgs.firefox-esr.override { nativeMessagingHosts = [ pkgs.passff-host ]; });
+    policies = lib.recursiveUpdate (inputs.slowtube.lib.policies pkgs) {
+      Preferences."xpinstall.signatures.required" = {
+        Value = false;
+        Status = "locked";
+      };
+    };
     profiles = {
       profile_0 = {
         id = 0;

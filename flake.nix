@@ -212,6 +212,11 @@
       url = "github:ap6661/septabee-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    slowtube = {
+      url = "git+https://git.geenit.nl/noa/SlowTube";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
