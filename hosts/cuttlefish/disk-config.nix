@@ -83,6 +83,27 @@
                   "noatime"
                 ];
               };
+              "/immich-upload" = {
+                mountpoint = "/var/lib/immich/upload";
+                mountOptions = [
+                  "compress=zstd"
+                  "noatime"
+                ];
+              };
+              "/immich-library" = {
+                mountpoint = "/var/lib/immich/library";
+                mountOptions = [
+                  "compress=zstd"
+                  "noatime"
+                ];
+              };
+              "/immich-backups" = {
+                mountpoint = "/var/lib/immich/backups";
+                mountOptions = [
+                  "compress=zstd"
+                  "noatime"
+                ];
+              };
             };
           };
         };

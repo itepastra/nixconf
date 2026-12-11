@@ -188,6 +188,12 @@
     };
   };
 
+  systemd.services.immich-server.unitConfig.RequiresMountsFor = [
+    "/var/lib/immich/upload"
+    "/var/lib/immich/library"
+    "/var/lib/immich/backups"
+  ];
+
   # Open ports in the firewall.
   networking.firewall.allowedTCPPorts = [
     19494 # i2p
