@@ -36,6 +36,8 @@
 
   hardware.keyboard.qmk.enable = true;
 
+  networking.networkmanager.plugins = with pkgs; [ networkmanager-openvpn ];
+  programs.openvpn3.enable = true;
   networking = {
     hostName = "leafsheep"; # Define your hostname.
     firewall.allowedTCPPorts = [
