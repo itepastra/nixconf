@@ -10,13 +10,15 @@
   programs.nixcord = {
     enable = true;
     quickCss = "";
-    discord.phoenix.enable = true;
-    # discord.phoenix.clientMod = "equicord";
-    # config.plugins.equicordPhoenix.callTimer = {
-    #   enable = true;
-    #   format = "human";
-    #   showSeconds = true;
-    # };
+    discord.phoenix = {
+      enable = true;
+      clientMod = "sunbird";
+    };
+    config.plugins.sunbird = {
+      call-timer.enable = true;
+      ctrl-enter-send.enable = true;
+    };
+
     config = {
       frameless = true;
       useQuickCss = true;
