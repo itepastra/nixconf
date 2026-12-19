@@ -47,6 +47,10 @@
   jsonls = {
     enable = true;
   };
+  wgsl_analyzer = {
+    enable = true;
+    packageFallback = true;
+  };
   typst = {
     enable = true;
     packageFallback = true;

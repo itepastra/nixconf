@@ -9,8 +9,14 @@
   home.file.".config/Vencord/themes/midnight.theme.css".source = ./theme.css;
   programs.nixcord = {
     enable = true;
-    discord.equicord.enable = true;
     quickCss = "";
+    discord.phoenix.enable = true;
+    discord.phoenix.clientMod = "equicord";
+    config.plugins.equicordPhoenix.callTimer = {
+      enable = true;
+      format = "human";
+      showSeconds = true;
+    };
     config = {
       frameless = true;
       useQuickCss = true;
