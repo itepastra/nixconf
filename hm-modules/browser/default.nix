@@ -5,6 +5,32 @@
   ...
 }:
 {
+  nixpkgs.overlays = [
+    (final: prev: {
+      firefox-esr-unwrapped = prev.firefox-esr-unwrapped.override {
+        stdenv = prev.overrideCC prev.stdenv (
+          prev.ccacheWrapper.override {
+            cc = prev.stdenv.cc;
+            extraConfig = ''
+              export CCACHE_COMPRESS=1
+              export CCACHE_DIR="/var/cache/ccache"
+              export CCACHE_UMASK=007
+              export CCACHE_SLOPPINESS=random_seed
+              if [ ! -d "$CCACHE_DIR" ]; then
+                echo "ccache dir '$CCACHE_DIR' does not exist" >&2
+                exit 1
+              fi
+              if [ ! -w "$CCACHE_DIR" ]; then
+                echo "ccache dir '$CCACHE_DIR' is not writable by $(whoami)" >&2
+                exit 1
+              fi
+            '';
+          }
+        );
+      };
+    })
+  ];
+
   programs.firefox = {
     enable = true;
     package = (pkgs.firefox-esr.override { nativeMessagingHosts = [ pkgs.passff-host ]; });

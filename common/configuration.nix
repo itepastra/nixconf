@@ -40,6 +40,13 @@ in
     ];
   };
 
+  # ccache for local builds (e.g. firefox-esr). This creates the cache dir and
+  # the nix-ccache wrapper; the stdenv swap is in hm-modules/browser.
+  programs.ccache = {
+    enable = true;
+    packageNames = [ ];
+  };
+
   nix.settings = {
     trusted-users = [ "noa" ];
     sandbox = true;
@@ -49,7 +56,10 @@ in
       "recursive-nix"
     ];
 
-    sandbox-paths = [ "/bin/sh=${pkgs.busybox-sandbox-shell.out}/bin/busybox" ];
+    sandbox-paths = [
+      "/bin/sh=${pkgs.busybox-sandbox-shell.out}/bin/busybox"
+      config.programs.ccache.cacheDir
+    ];
   };
 
   networking = {
