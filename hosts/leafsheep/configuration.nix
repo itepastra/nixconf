@@ -22,7 +22,6 @@
     ../../modules/nvidia
     ../../modules/netbird
     ../../modules/syncthing
-    ../../modules/septabee
     ../../modules/sshfs-client
     ../../modules/wivrn
   ];

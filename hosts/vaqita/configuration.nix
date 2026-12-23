@@ -17,7 +17,6 @@
     ./disk-config.nix
     ../../modules/netbird
     ../../modules/syncthing
-    ../../modules/septabee
     ../../modules/sshfs-client
   ];
 
