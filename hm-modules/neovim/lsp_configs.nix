@@ -65,6 +65,28 @@
       ];
       settings."harper-ls" = {
         dialect = "British";
+        diagnosticSeverity = "warning";
+      };
+    };
+  };
+  ltex_plus = {
+    enable = true;
+    config = {
+      filetypes = [
+        "typst"
+        "markdown"
+        "gitcommit"
+      ];
+      settings.ltex = {
+        enabled = [
+          "typst"
+          "markdown"
+          "gitcommit"
+        ];
+        language = "en-GB";
+        diagnosticSeverity = "warning";
+        # Harper already checks spelling, and can save words to a dictionary
+        disabledRules."en-GB" = [ "MORFOLOGIK_RULE_EN_GB" ];
       };
     };
   };

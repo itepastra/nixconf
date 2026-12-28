@@ -152,7 +152,9 @@ in
         };
         underline = {
           severity = {
-            __raw = "vim.diagnostic.severity.ERROR";
+            min = {
+              __raw = "vim.diagnostic.severity.WARN";
+            };
           };
         };
         signs = {
