@@ -55,6 +55,19 @@
     enable = true;
     packageFallback = true;
   };
+  harper_ls = {
+    enable = true;
+    config = {
+      filetypes = [
+        "typst"
+        "markdown"
+        "gitcommit"
+      ];
+      settings."harper-ls" = {
+        dialect = "British";
+      };
+    };
+  };
   templ = {
     enable = true;
     packageFallback = true;
