@@ -1,9 +1,4 @@
-{
-  pkgs,
-  lib,
-  inputs,
-  ...
-}:
+{ pkgs, ... }:
 {
   nixpkgs.overlays = [
     (final: prev: {
@@ -33,13 +28,7 @@
 
   programs.firefox = {
     enable = true;
-    package = (pkgs.firefox-esr.override { nativeMessagingHosts = [ pkgs.passff-host ]; });
-    policies = lib.recursiveUpdate (inputs.slowtube.lib.policies pkgs) {
-      Preferences."xpinstall.signatures.required" = {
-        Value = false;
-        Status = "locked";
-      };
-    };
+    package = (pkgs.firefox.override { nativeMessagingHosts = [ pkgs.passff-host ]; });
     profiles = {
       profile_0 = {
         id = 0;
