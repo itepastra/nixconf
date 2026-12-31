@@ -69,4 +69,12 @@ in
     noa
     cuttlefish
   ];
+  "step-ca/intermediate.key.age".publicKeys = [
+    noa
+    cuttlefish
+  ];
+  # offline root key, only needed to sign a new intermediate
+  "step-ca/root.key.age".publicKeys = [
+    noa
+  ];
 }

@@ -80,6 +80,11 @@ in
 
   environment.systemPackages = [
     pkgs.age-plugin-yubikey
+    # agenix, decrypting with the yubikey unless more identities are passed
+    (pkgs.writeShellScriptBin "agenix" ''
+      exec ${lib.getExe' inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default "agenix"} \
+        --identity ${../secrets/age-yubikey-identity-84bd1887.txt} "$@"
+    '')
     sddm-theme
   ];
 
