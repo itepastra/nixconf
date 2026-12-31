@@ -117,6 +117,12 @@ in
 
         package = (
           pkgs.home-assistant.override {
+            # TODO: drop once these tests work with pytest 9.2 (pytest-asyncio 0.26 breaks collection)
+            packageOverrides =
+              _: prev:
+              lib.genAttrs [ "aiopyarr" "pyseventeentrack" ] (
+                name: prev.${name}.overridePythonAttrs { doCheck = false; }
+              );
             extraPackages =
               py: with py; [
                 psycopg2

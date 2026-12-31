@@ -59,7 +59,8 @@
         n: v:
         lib.mkMerge [
           v
-          ({
+          # grpc_pass ignores proxy_set_header, so only add it to proxied locations
+          (lib.mkIf (v ? proxyPass) {
             extraConfig = ''
               proxy_set_header X-Scheme $scheme;
             '';
