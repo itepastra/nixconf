@@ -30,6 +30,7 @@
     ../../modules/netbird
     ../../modules/netbird-server
     ../../modules/shuttlefish
+    ../../modules/step-ca
     ../../modules/syncthing
     ../../modules/sshfs-serve
     ../../modules/mealie

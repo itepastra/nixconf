@@ -19,6 +19,7 @@ in
     ../modules/podman
     ../modules/stylix
     ../modules/attic
+    ../modules/reef-ca
   ];
 
   hardware = {

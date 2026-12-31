@@ -29,6 +29,7 @@
   programs.firefox = {
     enable = true;
     package = (pkgs.firefox.override { nativeMessagingHosts = [ pkgs.passff-host ]; });
+    policies.Certificates.Install = [ "${../../modules/reef-ca/root.crt}" ];
     profiles = {
       profile_0 = {
         id = 0;
