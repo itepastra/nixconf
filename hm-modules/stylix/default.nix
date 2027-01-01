@@ -16,10 +16,15 @@ let
       }
     } $out/share/icons/${cursor_name}
   '';
+  # base16.nix's YAML parser fails on the comments in upstream's dracula.yaml
+  dracula = pkgs.runCommand "dracula.yaml" { } ''
+    sed -E '/^[[:space:]]*#/d; s/[[:space:]]+#[[:space:]].*$//' \
+      ${pkgs.base16-schemes}/share/themes/dracula.yaml > $out
+  '';
 in
 {
   stylix = {
-    base16Scheme = "${pkgs.base16-schemes}/share/themes/dracula.yaml";
+    base16Scheme = "${dracula}";
     cursor = lib.mkIf osConfig.hardware.graphics.enable {
       name = cursor_name;
       package = cursor_src;
